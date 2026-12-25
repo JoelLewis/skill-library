@@ -4,27 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-A Claude Code marketplace containing 41 agent skills organized into 6 plugin families, extracted from 109 PDFs using Google Gemini. Each plugin bundles skills that encode domain expertise and process discipline. This is a content repository — no build system, no tests, no application code.
+A Claude Code marketplace containing 41 agent skills organized into 6 plugin families, extracted from 109 PDFs using Google Gemini. Each plugin bundles skills that encode domain expertise and process discipline. This is a content repository with no build step or dependencies (no package.json); only Node scripts for validation and evals.
 
-## Repository Structure
+## Commands
 
-```
-.claude-plugin/
-└── marketplace.json              # Marketplace definition (lists 6 plugins)
-plugins/
-├── meta/                         # 6 skills — FULL rigor (process enforcement)
-│   ├── .claude-plugin/plugin.json
-│   ├── skills/{name}/SKILL.md
-│   └── README.md
-├── workflow/                     # 12 skills — FULL rigor (strategic discovery-to-delivery)
-├── executive/                    # 9 skills — STANDARD rigor (leadership & org execution)
-├── narrative/                    # 4 skills — STANDARD rigor (fiction & storytelling)
-├── rhetorician/                  # 5 skills — STANDARD rigor (non-fiction writing)
-└── dealmaker/                    # 5 skills — STANDARD rigor (negotiation & interpersonal)
+```sh
+node scripts/validate-skills.mjs                       # structural validation of all SKILL.md files; exit 1 on errors (run before committing)
+node scripts/run-trigger-eval.mjs --all                # trigger-routing eval; shells out to `claude -p --model haiku` (uses API quota)
+node scripts/run-trigger-eval.mjs evals/trigger-groups/strategy-group.json   # single group
 ```
 
-- `GEMINI.md` — Master specification: architecture, templates, resource mappings, extraction methodology (120KB)
-- `PROGRESS.md` — Batch completion report (41/41 skills, project finalized)
+## Layout notes
+
+- `plugins/{family}/skills/{name}/SKILL.md` plus `plugins/{family}/.claude-plugin/plugin.json`; marketplace at `.claude-plugin/marketplace.json`.
+- `GEMINI.md` is the 120KB extraction spec written for Gemini. Do not read it unless changing skill templates or methodology.
+- `PROGRESS.md` is a historical completion report; `evals/` holds trigger and qualitative eval data.
 
 ## Plugin System
 
